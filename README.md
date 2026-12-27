@@ -1,72 +1,32 @@
-# Patient Registration and Management System
+# PatientCare - Patient Registration and Management System
 
-## Folder Overview
+Student project with three roles: Admin, Receptionist and Doctor.
 
-- `backend/` — Spring Boot (Java 17, Gradle) backend API
-- `frontend/` — React + Tailwind CSS frontend (to be added in a later phase)
-- `database/` — SQL schema and seed scripts (Phase 2)
-- `postman/` — Postman API collection (to be added in a later phase)
-- `docs/` — Project documentation (BRD, TRD, Implementation Plan)
+## Features
+| Role | Features |
+|---|---|
+| Admin | Dashboard, doctors, receptionists, patients, appointments, medical history and prescriptions (view) |
+| Receptionist | Dashboard, register and edit patients, book, check in and cancel appointments |
+| Doctor | Own dashboard, patients and appointments, diagnosis, prescriptions, medical history |
+| All | Login, change password, patient PDF report |
 
-## Prerequisites
+## Tech stack
+- Backend: Spring Boot, Gradle, JDK 17, JWT, MySQL/MariaDB (XAMPP)
+- Frontend: React, Vite, Tailwind CSS v4, React Router, Axios, Lucide, Recharts
 
-- **JDK 17** (project builds and runs on Java 17)
-- **XAMPP MySQL (MariaDB)** running locally on port `3306` with an empty database named `patient_db`
+## Run locally
+1. Start MySQL in XAMPP. Check the database settings in the backend's `application.properties`.
+2. Backend (port 8080): `cd backend` then `.\gradlew bootRun`
+3. Frontend: `cd frontend`, `npm install`, `npm run dev`, then open the URL Vite prints.
 
-## Database Environment Variables
+In development, Vite forwards `/api` to `http://localhost:8080`.
 
-`backend/src/main/resources/application.properties` connects to `jdbc:mariadb://localhost:3306/patient_db` using:
+## Build and check
+`npm run build` and `npm run lint` (in `frontend`).
 
-- `DB_USERNAME` — database user (defaults to `root` if unset)
-- `DB_PASSWORD` — database password (defaults to empty string if unset)
+## Known limitations
+- No screen for patient deactivate/reactivate or the disease filter.
+- Saved prescription medicines cannot be edited or deleted.
+- Production hosting and CORS are not configured.
+- The frontend bundle is over 500 kB (build warning only).
 
-## How to Run the Backend
-
-From the `backend/` directory:
-
-- **macOS / Linux / Git Bash:**
-  ```bash
-  ./gradlew bootRun
-  ```
-- **Windows PowerShell / Command Prompt:**
-  ```powershell
-  .\gradlew.bat bootRun
-  ```
-
-## Health Check URL
-
-Once running on port `8080`, verify the server is up at:
-
-- `http://localhost:8080/api/health` -> returns `{"status":"UP"}`
-
-
-## Database setup (Phase 2)
-
-The database scripts are in the `database/` folder.
-
-1. Start MySQL in XAMPP and open phpMyAdmin.
-2. Create an empty database named `patient_db` (collation `utf8mb4_unicode_ci`).
-3. Select `patient_db`, open the **Import** tab, and import `database/schema.sql`.
-4. Import `database/seed.sql` the same way.
-
-Both scripts are safe to run more than once.
-
-### Tables (7)
-`users`, `patients`, `doctors`, `appointments`, `medical_history`, `diagnoses`, `prescriptions`.
-
-### Demo accounts (demo credentials only)
-| Role | Username | Password |
-|---|---|---|
-| Admin | admin@gmail.com | admin123 |
-| Receptionist | receptionist@gmail.com | receptionist123 |
-| Doctor | doctor@gmail.com | doctor123 |
-
-Passwords are stored as BCrypt hashes. The seed also creates one doctor profile
-("Dr. Demo") linked to the doctor account. No patients or appointments are
-seeded; register them through the API or the application.
-
-### Connection settings
-The backend connects to `jdbc:mariadb://localhost:3306/patient_db` as `root`
-with an empty password. Override with the `DB_USERNAME` and `DB_PASSWORD`
-environment variables. Hibernate does not create tables
-(`spring.jpa.hibernate.ddl-auto=none`); the schema comes from `schema.sql`.
