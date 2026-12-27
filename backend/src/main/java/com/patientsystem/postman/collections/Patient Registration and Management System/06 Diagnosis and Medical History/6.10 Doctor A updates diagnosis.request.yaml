@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/diagnoses/{{diagId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"diagnosisDetails": "Seasonal flu with fever", "treatmentDetails": "Rest, fluids, paracetamol"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{docAToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      pm.test("Text updated", () => pm.expect(pm.response.json().diagnosisDetails).to.eql("Seasonal flu with fever"));
+    language: text/javascript
+order: 10000

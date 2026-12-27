@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/patients/{{patient1Id}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      pm.test("Age is calculated", () => pm.expect(pm.response.json().age).to.be.above(0));
+    language: text/javascript
+order: 15000

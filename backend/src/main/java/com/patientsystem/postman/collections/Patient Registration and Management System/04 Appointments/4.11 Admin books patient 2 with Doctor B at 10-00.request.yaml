@@ -1,0 +1,20 @@
+$kind: http-request
+name: 4.11 Admin books patient 2 with Doctor B at 10:00
+url: "{{baseUrl}}/api/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"patientId": {{patient2Id}}, "doctorId": {{docBId}}, "appointmentDate": "{{testDate}}", "appointmentTime": "10:00"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", function () { pm.response.to.have.status(201); });
+      pm.environment.set("appt2Id", pm.response.json().appointmentId);
+    language: text/javascript
+order: 11000

@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"username": "receptionist@gmail.com", "password": "receptionist123"}'
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      const j = pm.response.json();
+      pm.environment.set("receptionistToken", j.token);
+      pm.test("Role is RECEPTIONIST", () => pm.expect(j.role).to.eql("RECEPTIONIST"));
+    language: text/javascript
+order: 2000

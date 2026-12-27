@@ -1,0 +1,6 @@
+$kind: http-request
+name: List Users
+method: GET
+url: '{{baseUrl}}/api/users'
+description: Admin only.
+order: 2000

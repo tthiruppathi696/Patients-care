@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/patients/{{patient2Id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"patientName": "Run{{runId}} Beta", "dateOfBirth": "1992-11-02", "gender": "Female", "contact": "{{contact2}}", "address": "22 Lake Road"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      pm.test("Address updated", () => pm.expect(pm.response.json().address).to.eql("22 Lake Road"));
+    language: text/javascript
+order: 17000

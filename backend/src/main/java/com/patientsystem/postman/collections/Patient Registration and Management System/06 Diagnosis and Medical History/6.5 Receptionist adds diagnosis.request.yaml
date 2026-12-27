@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/diagnoses"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"appointmentId": {{appt1Id}}, "diagnosisDetails": "Seasonal flu", "treatmentDetails": "Rest and fluids"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 403", function () { pm.response.to.have.status(403); });
+    language: text/javascript
+order: 5000

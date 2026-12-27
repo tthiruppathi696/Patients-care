@@ -1,0 +1,6 @@
+$kind: http-request
+method: GET
+url: http://localhost:8080/api/auth/login
+auth:
+  type: noauth
+order: 1000

@@ -1,0 +1,2 @@
+$kind: collection
+description: Runs top to bottom on a database that contains the seed data (schema.sql and seed.sql). Every run creates its own patients, doctors and receptionist (unique names), so it can be run again. Select the environment 'Patient System - Local' first.

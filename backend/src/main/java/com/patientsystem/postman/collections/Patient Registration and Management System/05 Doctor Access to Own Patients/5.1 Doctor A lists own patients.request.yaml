@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/patients"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{docAToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      const ids = pm.response.json().content.map(p => p.patientId);
+      pm.test("Patient 1 only", () => { pm.expect(ids).to.include(Number(pm.environment.get("patient1Id"))); pm.expect(ids).to.not.include(Number(pm.environment.get("patient2Id"))); });
+    language: text/javascript
+order: 1000

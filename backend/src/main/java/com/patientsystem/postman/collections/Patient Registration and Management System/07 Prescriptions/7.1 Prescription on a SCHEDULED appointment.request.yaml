@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/prescriptions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"appointmentId": {{appt4Id}}, "medicines": [{"medicineDetails": "Too early"}]}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{docAToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 400", function () { pm.response.to.have.status(400); });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,32 @@
+name: Globals
+values:
+  - key: testData
+    value: ''
+    enabled: true
+  - key: today
+    value: ''
+    enabled: true
+  - key: demoDoctorId
+    value: ''
+    enabled: true
+  - key: doctorId
+    value: ''
+    enabled: true
+  - key: raodoctorId
+    value: ''
+    enabled: true
+  - key: raoUserId
+    value: ''
+    enabled: true
+  - key: appointmentId
+    value: ''
+    enabled: true
+  - key: appointmentId2
+    value: ''
+    enabled: true
+  - key: appointmentId3
+    value: ''
+    enabled: true
+  - key: appointmentId4
+    value: ''
+    enabled: true

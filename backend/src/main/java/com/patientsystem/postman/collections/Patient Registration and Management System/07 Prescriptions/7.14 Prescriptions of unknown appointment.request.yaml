@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/prescriptions?appointmentId=999999999"
+method: GET
+queryParams:
+  appointmentId: "999999999"
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 404", function () { pm.response.to.have.status(404); });
+    language: text/javascript
+order: 14000

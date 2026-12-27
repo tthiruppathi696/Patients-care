@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/patients?search=Run{{runId}}&disease=Hypertension"
+method: GET
+queryParams:
+  search: Run{{runId}}
+  disease: Hypertension
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      const j = pm.response.json();
+      pm.test("Only patient 1", () => { pm.expect(j.content).to.have.lengthOf(1); pm.expect(j.content[0].patientId).to.eql(Number(pm.environment.get("patient1Id"))); });
+    language: text/javascript
+order: 23000

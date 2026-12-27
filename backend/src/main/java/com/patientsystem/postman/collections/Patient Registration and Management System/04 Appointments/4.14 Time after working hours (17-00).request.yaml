@@ -1,0 +1,18 @@
+$kind: http-request
+name: 4.14 Time after working hours (17:00)
+url: "{{baseUrl}}/api/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"patientId": {{patient1Id}}, "doctorId": {{docAId}}, "appointmentDate": "{{testDate}}", "appointmentTime": "17:00"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 400", function () { pm.response.to.have.status(400); });
+    language: text/javascript
+order: 14000

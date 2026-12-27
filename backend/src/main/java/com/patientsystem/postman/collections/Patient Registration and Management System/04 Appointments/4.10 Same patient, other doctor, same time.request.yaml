@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"patientId": {{patient1Id}}, "doctorId": {{docBId}}, "appointmentDate": "{{testDate}}", "appointmentTime": "10:00"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 409", function () { pm.response.to.have.status(409); });
+      pm.test("Patient conflict message", () => pm.expect(pm.response.json().message).to.include("already has an appointment"));
+    language: text/javascript
+order: 10000

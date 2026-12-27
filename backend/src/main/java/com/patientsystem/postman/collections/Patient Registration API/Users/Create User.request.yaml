@@ -1,0 +1,17 @@
+$kind: http-request
+name: Create User
+method: POST
+url: '{{baseUrl}}/api/users'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "doctor1",
+      "password": "secret123",
+      "fullName": "Dr. John Smith",
+      "role": "DOCTOR"
+    }
+description: Admin only. Role is one of ADMIN, RECEPTIONIST, DOCTOR. Returns 201.
+order: 1000

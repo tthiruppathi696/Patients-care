@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"username": "admin@gmail.com", "password": "admin123"}'
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Run-specific data, so the collection can be run again and again on the same database
+      const pad = n => String(n).padStart(2, "0");
+      const runId = String(Date.now() % 10000000).padStart(7, "0");
+      pm.environment.set("runId", runId);
+      const t = new Date(); t.setDate(t.getDate() + 7);
+      pm.environment.set("testDate", `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`);
+      pm.environment.set("contact1", "91" + runId);
+      pm.environment.set("contact2", "92" + runId);
+      pm.environment.set("contact3", "93" + runId);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      const j = pm.response.json();
+      pm.environment.set("adminToken", j.token);
+      pm.environment.set("adminId", pm.response.json().userId);
+      pm.test("Role is ADMIN", () => pm.expect(j.role).to.eql("ADMIN"));
+    language: text/javascript
+order: 1000

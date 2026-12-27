@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/patients"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"patientName": "Run{{runId}} Alpha", "dateOfBirth": "1990-05-20", "gender": "Male", "contact": "{{contact1}}", "email": "alpha{{runId}}@example.com", "address": "1 Test Street"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", function () { pm.response.to.have.status(201); });
+      pm.environment.set("patient1Id", pm.response.json().patientId);
+      pm.environment.set("patient1Code", pm.response.json().patientCode);
+      pm.test("Patient ID format", () => pm.expect(pm.response.json().patientCode).to.match(/^PAT\d{4}\d{3,}$/));
+      pm.test("Patient is ACTIVE", () => pm.expect(pm.response.json().status).to.eql("ACTIVE"));
+    language: text/javascript
+order: 1000

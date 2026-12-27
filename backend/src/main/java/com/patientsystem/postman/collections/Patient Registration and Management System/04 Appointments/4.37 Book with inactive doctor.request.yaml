@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"patientId": {{patient2Id}}, "doctorId": {{docBId}}, "appointmentDate": "{{testDate}}", "appointmentTime": "11:00"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 400", function () { pm.response.to.have.status(400); });
+      pm.test("Message mentions inactive", () => pm.expect(pm.response.json().message.toLowerCase()).to.include("inactive"));
+    language: text/javascript
+order: 37000

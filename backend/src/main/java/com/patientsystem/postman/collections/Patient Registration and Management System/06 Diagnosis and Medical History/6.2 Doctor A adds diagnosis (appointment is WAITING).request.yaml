@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/diagnoses"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"appointmentId": {{appt1Id}}, "diagnosisDetails": "Seasonal flu", "treatmentDetails": "Rest and fluids"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{docAToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", function () { pm.response.to.have.status(201); });
+      pm.environment.set("diagId", pm.response.json().diagnosisId);
+    language: text/javascript
+order: 2000

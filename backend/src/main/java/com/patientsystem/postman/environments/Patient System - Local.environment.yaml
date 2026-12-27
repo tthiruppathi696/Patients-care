@@ -1,0 +1,56 @@
+name: Patient System - Local
+values:
+  - key: baseUrl
+    value: 'http://localhost:8080'
+  - key: adminToken
+    value: ''
+  - key: receptionistToken
+    value: ''
+  - key: demoToken
+    value: ''
+  - key: newRecToken
+    value: ''
+  - key: docAToken
+    value: ''
+  - key: docBToken
+    value: ''
+  - key: adminId
+    value: ''
+  - key: newRecId
+    value: ''
+  - key: docAId
+    value: ''
+  - key: docAUserId
+    value: ''
+  - key: docBId
+    value: ''
+  - key: docBUserId
+    value: ''
+  - key: patient1Id
+    value: ''
+  - key: patient1Code
+    value: ''
+  - key: patient2Id
+    value: ''
+  - key: patient3Id
+    value: ''
+  - key: appt1Id
+    value: ''
+  - key: appt2Id
+    value: ''
+  - key: appt3Id
+    value: ''
+  - key: appt4Id
+    value: ''
+  - key: diagId
+    value: ''
+  - key: runId
+    value: ''
+  - key: testDate
+    value: ''
+  - key: contact1
+    value: ''
+  - key: contact2
+    value: ''
+  - key: contact3
+    value: ''

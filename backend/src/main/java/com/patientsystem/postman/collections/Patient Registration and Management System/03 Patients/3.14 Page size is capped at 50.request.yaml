@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/patients?size=500"
+method: GET
+queryParams:
+  size: "500"
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      pm.test("size is 50", () => pm.expect(pm.response.json().size).to.eql(50));
+    language: text/javascript
+order: 14000

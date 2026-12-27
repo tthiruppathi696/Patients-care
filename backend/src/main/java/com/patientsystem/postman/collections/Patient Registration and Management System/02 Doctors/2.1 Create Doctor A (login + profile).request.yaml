@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/doctors"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"username": "dra{{runId}}@test.com", "password": "doctor123", "doctorName": "Dr. Alpha {{runId}}", "specialization": "Cardiology", "contact": "9111111111", "email": "alpha{{runId}}@test.com"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", function () { pm.response.to.have.status(201); });
+      pm.environment.set("docAId", pm.response.json().doctorId);
+      pm.environment.set("docAUserId", pm.response.json().userId);
+      pm.test("Login is ACTIVE", () => pm.expect(pm.response.json().loginStatus).to.eql("ACTIVE"));
+    language: text/javascript
+order: 1000

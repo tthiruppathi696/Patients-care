@@ -1,0 +1,7 @@
+$kind: collection
+name: Patient Registration API
+description: Endpoints found in the Spring Boot backend (AuthController, UserController, HealthController).
+auth:
+  type: bearer
+  credentials:
+    token: '{{token}}'

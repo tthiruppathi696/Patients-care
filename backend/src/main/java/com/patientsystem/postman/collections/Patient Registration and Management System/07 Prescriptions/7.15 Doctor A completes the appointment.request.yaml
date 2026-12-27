@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/appointments/{{appt1Id}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"status": "COMPLETED"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{docAToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      pm.test("Status is COMPLETED", () => pm.expect(pm.response.json().appointmentStatus).to.eql("COMPLETED"));
+    language: text/javascript
+order: 15000

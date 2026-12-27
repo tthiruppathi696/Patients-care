@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 21b6de46-36bb-4e46-82f9-79bdfa0336c6
+
+cloudResources:
+  collections:
+    ../postman/collections/Patient Registration and Management System: c049de7e-730c-4c1c-8af8-d6b7761795d1
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

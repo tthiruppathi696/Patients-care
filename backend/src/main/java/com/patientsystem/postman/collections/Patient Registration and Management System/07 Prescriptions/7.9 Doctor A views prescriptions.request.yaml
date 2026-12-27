@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/prescriptions?appointmentId={{appt1Id}}"
+method: GET
+queryParams:
+  appointmentId: "{{appt1Id}}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{docAToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      pm.test("Two medicines", () => pm.expect(pm.response.json().medicines).to.have.lengthOf(2));
+    language: text/javascript
+order: 9000

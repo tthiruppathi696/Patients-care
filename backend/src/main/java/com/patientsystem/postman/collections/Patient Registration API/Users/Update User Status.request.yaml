@@ -1,0 +1,17 @@
+$kind: http-request
+name: Update User Status
+method: PATCH
+url: '{{baseUrl}}/api/users/:id/status'
+pathVariables:
+  - key: id
+    value: '2'
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "INACTIVE"
+    }
+description: Admin only. Status is ACTIVE or INACTIVE (INACTIVE users cannot log in).
+order: 3000

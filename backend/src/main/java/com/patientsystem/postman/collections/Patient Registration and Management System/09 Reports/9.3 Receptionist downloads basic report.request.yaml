@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/api/reports/patients/{{patient1Id}}/pdf"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      pm.test("Content type is PDF", () => pm.expect(pm.response.headers.get("Content-Type")).to.include("application/pdf"));
+    language: text/javascript
+order: 3000

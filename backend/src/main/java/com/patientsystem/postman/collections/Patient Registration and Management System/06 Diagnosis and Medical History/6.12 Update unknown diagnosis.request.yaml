@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/diagnoses/999999999"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"diagnosisDetails": "x"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{docAToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 404", function () { pm.response.to.have.status(404); });
+    language: text/javascript
+order: 12000

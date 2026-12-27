@@ -1,0 +1,18 @@
+$kind: http-request
+name: 4.30 Cancelled slot 10:30 is free again
+url: "{{baseUrl}}/api/doctors/{{docAId}}/available-slots?date={{testDate}}"
+method: GET
+queryParams:
+  date: "{{testDate}}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+      const s = pm.response.json().availableSlots;
+      pm.test("10:30 free, 10:00 taken", () => { pm.expect(s).to.include("10:30"); pm.expect(s).to.not.include("10:00"); });
+    language: text/javascript
+order: 30000

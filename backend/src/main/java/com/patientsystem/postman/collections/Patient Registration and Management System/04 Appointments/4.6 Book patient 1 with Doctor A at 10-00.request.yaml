@@ -1,0 +1,22 @@
+$kind: http-request
+name: 4.6 Book patient 1 with Doctor A at 10:00
+url: "{{baseUrl}}/api/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"patientId": {{patient1Id}}, "doctorId": {{docAId}}, "appointmentDate": "{{testDate}}", "appointmentTime": "10:00"}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{receptionistToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", function () { pm.response.to.have.status(201); });
+      pm.environment.set("appt1Id", pm.response.json().appointmentId);
+      pm.test("Status is SCHEDULED", () => pm.expect(pm.response.json().appointmentStatus).to.eql("SCHEDULED"));
+      pm.test("Names are included", () => { const j = pm.response.json(); pm.expect(j.patientName).to.be.a("string"); pm.expect(j.doctorName).to.be.a("string"); });
+    language: text/javascript
+order: 6000

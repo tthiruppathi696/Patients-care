@@ -1,0 +1,16 @@
+.gradle/
+build/
+.idea/
+.vscode/
+*.log
+gradle.properties
+# Java compiled files
+*.class
+
+# Environment variables
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+name: Patient Registration Local
+values:
+  - key: baseUrl
+    value: http://localhost:8080
+    enabled: true
+  - key: username
+    value: admin
+    enabled: true
+  - key: password
+    value: admin123
+    enabled: true
+  - key: token
+    value: ''
+    type: secret
+    enabled: true

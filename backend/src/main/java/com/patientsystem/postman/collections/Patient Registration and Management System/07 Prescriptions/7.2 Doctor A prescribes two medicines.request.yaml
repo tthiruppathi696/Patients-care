@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/prescriptions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"appointmentId": {{appt1Id}}, "medicines": [{"medicineDetails": "Paracetamol 500mg", "dosage": "1 tablet twice daily", "instructions": "After food"}, {"medicineDetails": "Cetirizine 10mg", "dosage": "1 tablet at night"}]}'
+auth:
+  type: bearer
+  credentials:
+    token: "{{docAToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", function () { pm.response.to.have.status(201); });
+      pm.test("Two medicines saved", () => pm.expect(pm.response.json().medicines).to.have.lengthOf(2));
+    language: text/javascript
+order: 2000
